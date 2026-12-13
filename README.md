@@ -79,6 +79,26 @@ Contraseña de todos: `Ayudantia2026`
 
 **Pendiente (siguiente versión):** RF-07 a RF-10 (asignación de ayudantes y control de horas).
 
+## Elementos programables (Supabase)
+
+En la carpeta `BaseDeDatos/elementos_programables/` están los 50 elementos programables de PostgreSQL desarrollados para el proyecto, separados por tipo. Se implementaron y probaron en Supabase. El informe técnico con el código, las pruebas y las capturas de cada elemento es `Informe_Elementos_Programables.pdf`.
+
+| Archivo | Contenido |
+|---|---|
+| `00_ayudantias_catedra_supabase.sql` | Base del proyecto con un ajuste para Supabase (pgcrypto en el esquema `extensions`) |
+| `01_funciones.sql` | 10 funciones definidas por el usuario |
+| `02_disparadores.sql` | Tabla `bitacora` y 10 disparadores con sus funciones asociadas |
+| `03_cursores.sql` | 10 procesos con cursores explícitos |
+| `04_vistas.sql` | 10 vistas |
+| `05_procedimientos.sql` | 10 procedimientos almacenados |
+| `06_pruebas_elementos.sql` | Pruebas de los 50 elementos |
+
+Ejecución en el **SQL Editor** de Supabase, en un proyecto nuevo:
+
+1. Ejecute `00_ayudantias_catedra_supabase.sql`.
+2. Ejecute, en orden, los archivos `01` a `05`.
+3. Ejecute las pruebas de `06_pruebas_elementos.sql` en el orden del archivo, porque varias usan los datos que dejan las anteriores. Omita las líneas que empiezan con `\` (son comandos de psql). Los errores que aparecen en algunas pruebas son esperados: demuestran que las reglas funcionan.
+
 ## Pruebas funcionales
 
 Después de ejecutar los dos scripts:
